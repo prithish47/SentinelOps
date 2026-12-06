@@ -26,6 +26,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+from time import perf_counter
 from typing import Any, AsyncIterator, Optional
 
 from anyio import to_thread
@@ -161,7 +162,9 @@ async def replay_events(
 
         # Inference is CPU-bound and would otherwise block every other request
         # served by this worker for the duration of the window.
+        started = perf_counter()
         flows = await to_thread.run_sync(engine.score_window, scenario, window_start, window_end)
+        scoring_ms = round((perf_counter() - started) * 1000, 3)
 
         if not flows:
             since_emit += tick
@@ -178,6 +181,7 @@ async def replay_events(
         yield sse("batch", {
             "flows": flows,
             "stats": stats.snapshot(window_end, scenario.total, thresholds),
+            "scoring_ms": scoring_ms,
         })
 
     yield sse("complete", {"stats": stats.snapshot(scenario.total, scenario.total, thresholds)})
