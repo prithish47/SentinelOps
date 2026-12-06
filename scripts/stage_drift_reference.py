@@ -4,8 +4,7 @@ SentinelOps - DVC Stage: Drift Reference
 Snapshots the training distribution into data/reference/ as the baseline every
 future traffic batch is compared against.
 
-Fills the directory params.yaml:paths.reference_dir has always pointed at but
-which was empty, leaving drift detection with nothing to compare to.
+Read the sample size from params.yaml unless --max-rows is supplied.
 """
 
 import argparse
@@ -29,7 +28,7 @@ logger = logging.getLogger("sentinelops.stage.drift_reference")
 def main() -> int:
     parser = argparse.ArgumentParser(description="DVC stage: build the drift reference snapshot")
     parser.add_argument("--params", default=str(PROJECT_ROOT / "params.yaml"))
-    parser.add_argument("--max-rows", type=int, default=50000)
+    parser.add_argument("--max-rows", type=int, help="Override drift.reference_max_rows")
     args = parser.parse_args()
 
     import yaml
@@ -50,11 +49,12 @@ def main() -> int:
     with open(features_path, "r", encoding="utf-8") as f:
         feature_names = json.load(f)
 
+    configured_max_rows = params.get("drift", {}).get("reference_max_rows", 50000)
     build_reference(
         train_path=train_path,
         feature_names=feature_names,
         output_dir=reference_dir,
-        max_rows=args.max_rows,
+        max_rows=args.max_rows if args.max_rows is not None else configured_max_rows,
         random_seed=params.get("general", {}).get("random_seed", 42),
     )
     return 0

@@ -89,6 +89,11 @@ stages:
       - scripts/stage_drift_reference.py
       - src/mlops/drift.py
     params:
-      - drift
+      - general.random_seed
+      - paths.processed_dir
+      - paths.reference_dir
+      - drift.reference_max_rows
     outs:
-      - data/reference
+      # Scheduled drift checks use the committed reference without a DVC remote.
+      - data/reference:
+          cache: false
