@@ -14,6 +14,7 @@ from typing import Any
 
 from fastapi import FastAPI, File, HTTPException, Response, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
 from api.config import settings
 from src.data.inference_prep import (
@@ -148,6 +149,15 @@ def get_demo_samples() -> list[DemoSample]:
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Failed to load demo samples: {str(e)}",
         )
+
+
+@app.get("/samples/demo-traffic.csv", response_class=FileResponse, tags=["Demo"])
+def get_demo_traffic() -> FileResponse:
+    """Download the same labelled flow fixture used by replay and drift checks."""
+    sample = settings.samples_dir / "demo_traffic_mixed.csv"
+    if not sample.is_file():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Demo traffic sample unavailable.")
+    return FileResponse(sample, media_type="text/csv", filename=sample.name)
 
 
 # ---------------------------------------------------------------------------

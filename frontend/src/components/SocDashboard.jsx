@@ -5,7 +5,7 @@ import {
 import {
   ChevronLeft, ChevronRight, Download, FileWarning, ShieldAlert, UploadCloud,
 } from "lucide-react";
-import { fetchSchema, postAnalyze, schemaTemplateUrl } from "../api";
+import { demoTrafficUrl, fetchSchema, postAnalyze, schemaTemplateUrl } from "../api";
 import { tooltipStyle, useTheme } from "../theme-context";
 import { ChartCard, EmptyState, MetricCard, Panel, SectionHeader, StatusBadge, Th } from "./ui";
 import { FlowDetailDrawer } from "./explanation";
@@ -17,7 +17,6 @@ const THREAT_TEXT = { HIGH: "text-danger", MEDIUM: "text-warn", LOW: "text-safe"
 
 const fmt = (n) => (typeof n === "number" ? n.toLocaleString() : n);
 
-const SAMPLE_DATASET_URL = "/demo_traffic_mixed.csv";
 const SAMPLE_DATASET_NAME = "demo_traffic_mixed.csv";
 
 // Kept in step with SUPPORTED_UPLOAD_SUFFIXES in api/main.py. Used only for the
@@ -112,7 +111,7 @@ function Dropzone({ file, setFile, setError, loading, onAnalyze, schema }) {
     setLoadingSample(true);
     setError(null);
     try {
-      const res = await fetch(SAMPLE_DATASET_URL);
+      const res = await fetch(demoTrafficUrl());
       if (!res.ok) throw new Error("Could not load the sample dataset.");
       const blob = await res.blob();
       accept(new File([blob], SAMPLE_DATASET_NAME, { type: "text/csv" }));

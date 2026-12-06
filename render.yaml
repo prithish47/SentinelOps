@@ -74,7 +74,7 @@ services:
       - key: VITE_API_BASE_URL
         sync: false
       - key: VITE_GITHUB_REPO
-        value: prithish47/Mlops-proj
+        value: prithish47/SentinelOps
     routes:
       # Single-page app: unknown paths must serve index.html, not 404.
       - type: rewrite

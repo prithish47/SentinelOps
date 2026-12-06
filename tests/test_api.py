@@ -62,6 +62,16 @@ def test_get_demo_samples():
         assert len(s["features"]) == feature_count
 
 
+def test_download_demo_traffic():
+    response = client.get("/samples/demo-traffic.csv")
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/csv")
+    assert "demo_traffic_mixed.csv" in response.headers["content-disposition"]
+    sample = pd.read_csv(io.BytesIO(response.content), nrows=5)
+    assert len(sample) == 5
+    assert "Label" in sample.columns
+
+
 def test_post_predict_valid_sample():
     """Verify prediction endpoint with real demo traffic returns valid predictions and SHAP explanations."""
     # Fetch a real demo sample

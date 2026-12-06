@@ -77,18 +77,6 @@ class Settings:
 
     # ---- Derived artifact paths -------------------------------------
     @property
-    def champion_model_path(self) -> Path:
-        return self.models_dir / "xgboost_top40.pkl"
-
-    @property
-    def inference_bundle_path(self) -> Path:
-        return self.models_dir / "champion_preprocessor.json"
-
-    @property
-    def demo_samples_path(self) -> Path:
-        return self.models_dir / "demo_samples.json"
-
-    @property
     def mlops_state_path(self) -> Path:
         return self.reports_dir / "mlops_state.json"
 

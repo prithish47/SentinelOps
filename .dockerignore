@@ -1,6 +1,6 @@
 # Keep the build context small and the image free of things it must never ship.
 #
-# data/ alone is ~180 MB and the serving image needs none of it: the champion
+# The serving image does not need data/: the champion
 # artifacts carry their own preprocessing bundle and class encoding.
 
 .git/
@@ -32,6 +32,7 @@ notebooks/
 # The console builds from its own context (frontend/Dockerfile); none of it
 # belongs in the API image.
 frontend/
+docs/
 
 # Local scratch and logs
 *.log
@@ -40,7 +41,6 @@ inspect_*.txt
 phase*_run.txt
 test_results*.txt
 pip_install.txt
-installed_packages.txt
 
 # Secrets must never enter an image layer
 .env

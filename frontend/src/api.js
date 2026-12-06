@@ -10,7 +10,7 @@ const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, "") || "http://localhost:8000";
 
 /** Public repo backing the CI/CD panel; overridable per deployment. */
-const GITHUB_REPO = import.meta.env.VITE_GITHUB_REPO || "prithish47/Mlops-proj";
+const GITHUB_REPO = import.meta.env.VITE_GITHUB_REPO || "prithish47/SentinelOps";
 
 export { API_BASE_URL, GITHUB_REPO };
 
@@ -50,6 +50,7 @@ async function request(path, options = {}) {
 export const fetchHealth = () => request("/health");
 export const fetchModelInfo = () => request("/model-info");
 export const fetchDemoSamples = () => request("/demo-samples");
+export const demoTrafficUrl = () => `${API_BASE_URL}/samples/demo-traffic.csv`;
 
 /** The upload contract: expected features, accepted spellings, and formats. */
 export const fetchSchema = () => request("/schema");
