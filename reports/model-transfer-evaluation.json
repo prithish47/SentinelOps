@@ -1,0 +1,192 @@
+{
+  "model": "xgb_baseline",
+  "features": 47,
+  "results": [
+    {
+      "file": "live_traffic_stream.csv",
+      "sha256": "e83219ae51c96d589c0e8fbb4fe408945db9047a6ea5144967619d5dd8520c38",
+      "rows": 6000,
+      "skipped_rows": 0,
+      "missing_features": [],
+      "filled_cells": 0,
+      "tn": 5513,
+      "fp": 8,
+      "fn": 0,
+      "tp": 479,
+      "attack_recall": 1.0,
+      "false_positive_rate": 0.0014490128599891324,
+      "precision": 0.9835728952772074,
+      "accuracy": 0.9986666666666667,
+      "binary_macro_f1": 0.9954966973904487,
+      "per_label": {
+        "BENIGN": {
+          "rows": 5521,
+          "flagged": 8,
+          "flag_rate": 0.0014490128599891324
+        },
+        "Botnet": {
+          "rows": 19,
+          "flagged": 19,
+          "flag_rate": 1.0
+        },
+        "BruteForce": {
+          "rows": 62,
+          "flagged": 62,
+          "flag_rate": 1.0
+        },
+        "DDoS": {
+          "rows": 125,
+          "flagged": 125,
+          "flag_rate": 1.0
+        },
+        "DoS": {
+          "rows": 144,
+          "flagged": 144,
+          "flag_rate": 1.0
+        },
+        "Infiltration": {
+          "rows": 5,
+          "flagged": 5,
+          "flag_rate": 1.0
+        },
+        "PortScan": {
+          "rows": 86,
+          "flagged": 86,
+          "flag_rate": 1.0
+        },
+        "WebAttack": {
+          "rows": 38,
+          "flagged": 38,
+          "flag_rate": 1.0
+        }
+      }
+    },
+    {
+      "file": "demo_traffic_mixed.csv",
+      "sha256": "a6ac7af868f657c7cecf40e6e38d9c9438e1a336e9a40abbf50ccd62ab962697",
+      "rows": 6000,
+      "skipped_rows": 0,
+      "missing_features": [
+        "Protocol"
+      ],
+      "filled_cells": 4,
+      "tn": 2992,
+      "fp": 8,
+      "fn": 1,
+      "tp": 2999,
+      "attack_recall": 0.9996666666666667,
+      "false_positive_rate": 0.0026666666666666666,
+      "precision": 0.9973395410708347,
+      "accuracy": 0.9985,
+      "binary_macro_f1": 0.9984999979583306,
+      "per_label": {
+        "BENIGN": {
+          "rows": 3000,
+          "flagged": 8,
+          "flag_rate": 0.0026666666666666666
+        },
+        "DDoS": {
+          "rows": 1250,
+          "flagged": 1250,
+          "flag_rate": 1.0
+        },
+        "FTP-Patator": {
+          "rows": 331,
+          "flagged": 331,
+          "flag_rate": 1.0
+        },
+        "PortScan": {
+          "rows": 750,
+          "flagged": 750,
+          "flag_rate": 1.0
+        },
+        "SSH-Patator": {
+          "rows": 269,
+          "flagged": 268,
+          "flag_rate": 0.9962825278810409
+        },
+        "Web Attack \ufffd Brute Force": {
+          "rows": 286,
+          "flagged": 286,
+          "flag_rate": 1.0
+        },
+        "Web Attack \ufffd Sql Injection": {
+          "rows": 5,
+          "flagged": 5,
+          "flag_rate": 1.0
+        },
+        "Web Attack \ufffd XSS": {
+          "rows": 109,
+          "flagged": 109,
+          "flag_rate": 1.0
+        }
+      }
+    },
+    {
+      "file": "Friday-16-02-2018-prefix-120000.csv",
+      "sha256": "80044f17c4568234ac19cf428676185a35040760bd9c6dbe941d8fcbe2037e76",
+      "rows": 120000,
+      "skipped_rows": 0,
+      "missing_features": [],
+      "filled_cells": 0,
+      "tn": 484,
+      "fp": 15,
+      "fn": 28064,
+      "tp": 91437,
+      "attack_recall": 0.765156776930737,
+      "false_positive_rate": 0.03006012024048096,
+      "precision": 0.9998359795302454,
+      "accuracy": 0.7660083333333333,
+      "binary_macro_f1": 0.450109910951873,
+      "per_label": {
+        "Benign": {
+          "rows": 499,
+          "flagged": 15,
+          "flag_rate": 0.03006012024048096
+        },
+        "DoS attacks-Hulk": {
+          "rows": 28067,
+          "flagged": 3,
+          "flag_rate": 0.00010688709160223751
+        },
+        "DoS attacks-SlowHTTPTest": {
+          "rows": 91434,
+          "flagged": 91434,
+          "flag_rate": 1.0
+        }
+      }
+    },
+    {
+      "file": "Thursday-01-03-2018.csv",
+      "sha256": "b0534c5d7d8b41e03df71c6966c995d116a8ed28e61f377c8b14cdf5d28f4edf",
+      "rows": 331100,
+      "skipped_rows": 25,
+      "missing_features": [],
+      "filled_cells": 5838,
+      "tn": 223544,
+      "fp": 14493,
+      "fn": 69669,
+      "tp": 23394,
+      "attack_recall": 0.2513780987073273,
+      "false_positive_rate": 0.06088549259148788,
+      "precision": 0.6174677329954866,
+      "accuracy": 0.7458109332527937,
+      "binary_macro_f1": 0.5994370449430632,
+      "per_label": {
+        "Benign": {
+          "rows": 238037,
+          "flagged": 14493,
+          "flag_rate": 0.06088549259148788
+        },
+        "Infilteration": {
+          "rows": 93063,
+          "flagged": 23394,
+          "flag_rate": 0.2513780987073273
+        }
+      }
+    }
+  ],
+  "model_sha256": "f7687fccb1d36bf8552eeeb2fb1f1b5e0e7e2e3a521ed76778f2ae4fc7304a63",
+  "external_source": "https://huggingface.co/datasets/c01dsnap/CIC-IDS2018",
+  "external_scope": "First 120,000 data rows of February 16, and full March 1 export."
+}

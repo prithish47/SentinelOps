@@ -23,11 +23,14 @@ SentinelOps scores network flows with an XGBoost model and shows what influenced
 | --- | --- |
 | **Overview** | Follow replay throughput and detections, check model health and p95 batch scoring time, and filter incidents. |
 | **Incidents** | Prioritize detections by severity and inspect model confidence and SHAP feature contributions. |
+| **Simulator** | Schedule malformed requests and labeled DDoS, DoS, port-scan, or brute-force events over a synthetic traffic timeline. |
 | **Traffic** | Start or pause a recorded traffic scenario, adjust the replay rate, and compare predictions with dataset labels. |
 | **Analyze file** | Upload flow records or load the bundled sample. Review schema coverage, predictions, and explanations. |
 | **Models** | Review experiment runs, champion promotion decisions, per-class metrics, and the latest exported drift result. |
 
 The console scores recorded CIC-IDS2017 flows as they replay. Replay addresses are display metadata. The dashboard runs locally with a bundled model, so you can explore it without access to the training dataset.
+
+The simulator runs in the browser and sends no scenario traffic. Its suspicious-event counts come from the scenario labels. Use **Score representative fixture** to check a separate labeled flow through the model API.
 
 ## Quick start
 
@@ -91,6 +94,8 @@ flowchart LR
 | `GET /mlops/state`, `GET /mlops/drift` | Read experiment, promotion, and drift state |
 
 ## Model evaluation
+
+See the [validation report](docs/validation-report.md) for simulator comparisons and the independent CIC-IDS2018 assessment.
 
 The committed champion is **`xgb_baseline`**, an XGBoost classifier with **47 features**. These figures come from **446,362 CIC-IDS2017 flows** in the repository's stratified random test split.
 

@@ -1,0 +1,137 @@
+{
+  "mode": "Synthetic schedule, no model predictions",
+  "comparisons": [
+    {
+      "interval": 4,
+      "rate": 24,
+      "profile": "DDoS",
+      "duration": 60,
+      "bursts": 15,
+      "malformed": 1,
+      "normal": 1452,
+      "suspicious": 9001,
+      "peak": 387
+    },
+    {
+      "interval": 4,
+      "rate": 24,
+      "profile": "DoS",
+      "duration": 60,
+      "bursts": 15,
+      "malformed": 1,
+      "normal": 1452,
+      "suspicious": 4001,
+      "peak": 187
+    },
+    {
+      "interval": 4,
+      "rate": 24,
+      "profile": "PortScan",
+      "duration": 60,
+      "bursts": 15,
+      "malformed": 1,
+      "normal": 1452,
+      "suspicious": 1201,
+      "peak": 75
+    },
+    {
+      "interval": 4,
+      "rate": 24,
+      "profile": "BruteForce",
+      "duration": 60,
+      "bursts": 15,
+      "malformed": 1,
+      "normal": 1452,
+      "suspicious": 801,
+      "peak": 59
+    },
+    {
+      "interval": 8,
+      "rate": 24,
+      "profile": "DDoS",
+      "duration": 60,
+      "bursts": 7,
+      "malformed": 8,
+      "normal": 1452,
+      "suspicious": 4418,
+      "peak": 387
+    },
+    {
+      "interval": 8,
+      "rate": 24,
+      "profile": "DoS",
+      "duration": 60,
+      "bursts": 7,
+      "malformed": 8,
+      "normal": 1452,
+      "suspicious": 1968,
+      "peak": 187
+    },
+    {
+      "interval": 8,
+      "rate": 24,
+      "profile": "PortScan",
+      "duration": 60,
+      "bursts": 7,
+      "malformed": 8,
+      "normal": 1452,
+      "suspicious": 596,
+      "peak": 75
+    },
+    {
+      "interval": 8,
+      "rate": 24,
+      "profile": "BruteForce",
+      "duration": 60,
+      "bursts": 7,
+      "malformed": 8,
+      "normal": 1452,
+      "suspicious": 400,
+      "peak": 59
+    },
+    {
+      "interval": 20,
+      "rate": 24,
+      "profile": "DDoS",
+      "duration": 60,
+      "bursts": 3,
+      "malformed": 3,
+      "normal": 1452,
+      "suspicious": 1443,
+      "peak": 387
+    },
+    {
+      "interval": 20,
+      "rate": 24,
+      "profile": "DoS",
+      "duration": 60,
+      "bursts": 3,
+      "malformed": 3,
+      "normal": 1452,
+      "suspicious": 643,
+      "peak": 187
+    },
+    {
+      "interval": 20,
+      "rate": 24,
+      "profile": "PortScan",
+      "duration": 60,
+      "bursts": 3,
+      "malformed": 3,
+      "normal": 1452,
+      "suspicious": 195,
+      "peak": 75
+    },
+    {
+      "interval": 20,
+      "rate": 24,
+      "profile": "BruteForce",
+      "duration": 60,
+      "bursts": 3,
+      "malformed": 3,
+      "normal": 1452,
+      "suspicious": 131,
+      "peak": 59
+    }
+  ]
+}
