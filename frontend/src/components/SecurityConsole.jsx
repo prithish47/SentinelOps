@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Activity, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Cpu, Diamond, LayoutGrid, Menu, Network, ScanLine, Settings, SlidersHorizontal, X } from "lucide-react";
+import { Activity, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Cpu, Diamond, FlaskConical, LayoutGrid, Menu, Network, ScanLine, Settings, SlidersHorizontal, X } from "lucide-react";
 import { useTheme } from "../theme-context";
 import { incidentTitle, levelOrder, replayMetrics, severity, timeUTC, useConsoleReplay } from "../useConsoleReplay";
 import { FlowDetailDrawer } from "./explanation";
@@ -7,11 +7,36 @@ import "./security-console.css";
 
 const NAV = [
   ["overview", "Overview", LayoutGrid], ["incidents", "Incidents", Diamond],
-  ["live", "Traffic", Activity], ["detect", "Analyze file", ScanLine],
+  ["live", "Traffic", Activity], ["simulation", "Simulator", FlaskConical], ["detect", "Analyze file", ScanLine],
   ["mlops", "Models", Cpu], ["sensors", "Sensors", Network], ["settings", "Settings", Settings],
 ];
 const EMPTY_FILTER = { levels: [], status: "" };
 const ranges = { 15: "Last 15 sec", 60: "Last 60 sec", 300: "Last 5 min" };
+
+function CursorBackground() {
+  const background = useRef(null);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    const move = (event) => {
+      if (media.matches || event.pointerType !== "mouse") return;
+      const { clientX, clientY } = event;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        background.current?.style.setProperty("--cursor-x", clientX / window.innerWidth * 100 + "%");
+        background.current?.style.setProperty("--cursor-y", clientY / window.innerHeight * 100 + "%");
+        background.current?.style.setProperty("--parallax-x", (clientX / window.innerWidth - .5) * 64 + "px");
+        background.current?.style.setProperty("--parallax-y", (clientY / window.innerHeight - .5) * 52 + "px");
+      });
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", move);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+  return <div className="sc-atmosphere" ref={background} aria-hidden="true"><i /><b /></div>;
+}
 
 function Action({ children, icon: Icon, className = "", magnetic = false, ...props }) {
   const host = useRef(null);
@@ -205,7 +230,7 @@ export default function SecurityConsole({ tab, setTab, modelInfo, apiStatus, chi
   const timeline = <DetectionTimeline incidents={replay.incidents} go={go} open={open} />;
   const traffic = <TrafficChart {...metrics} seconds={seconds} />;
   const empty = <div className="sc-empty">
-    {replay.status === "connecting" ? <><div className="sc-skeleton" /><div className="sc-skeleton" /><p>Waiting for the replay feed…</p></>
+    {replay.status === "connecting" ? <><div className="sc-loading-rows" aria-hidden="true">{[0, 1, 2, 3, 4].map((index) => <div key={index}><i /><i /><i /></div>)}</div><p className="sr-only" role="status">Waiting for the replay feed…</p></>
       : replay.status === "error" && !replay.incidents.length ? <><strong>Detection feed unavailable</strong><p>{replay.detail}</p><Action onClick={retry}>Retry</Action></>
       : <><strong>{filterCount ? "No incidents match these filters" : "No detections yet"}</strong><p>{filterCount ? "Try changing the severity or status." : "Flagged flows will appear here."}</p>{filterCount > 0 && <Action onClick={() => setFilter(EMPTY_FILTER)}>Clear filters</Action>}</>}
   </div>;
@@ -221,30 +246,42 @@ export default function SecurityConsole({ tab, setTab, modelInfo, apiStatus, chi
       </li>)}</ul>) : empty}
   </section>;
 
-  const nav = (compact = false) => <nav aria-label={compact ? "Mobile primary" : "Primary"} className="sc-nav">
-    {NAV.filter(([id]) => !compact || ["overview", "incidents", "sensors"].includes(id)).map(([id, label, Icon]) =>
-      <button key={id} type="button" title={label} aria-label={label} aria-current={tab === id ? "page" : undefined} onClick={() => go(id)}>
-        <Icon size={16} strokeWidth={1.6} aria-hidden="true" /><span>{label}</span>
-      </button>)}</nav>;
+  const nav = (compact = false) => {
+    const entries = compact ? NAV.filter(([id]) => ["overview", "incidents", "simulation"].includes(id)) : NAV;
+    const index = entries.findIndex(([id]) => id === tab);
+    return <nav aria-label={compact ? "Mobile primary" : "Primary"} className={`sc-nav ${compact ? "sc-nav-compact" : "sc-nav-glide"}`}
+      style={{ "--nav-index": Math.max(0, index) }} data-selected={index >= 0}>
+      {entries.map(([id, label, Icon]) =>
+        <button key={id} type="button" title={label} aria-label={label} aria-current={tab === id ? "page" : undefined} onClick={() => go(id)}>
+          <Icon size={16} strokeWidth={1.6} aria-hidden="true" /><span>{label}</span>
+        </button>)}
+    </nav>;
+  };
 
   return <div className={`sc-shell ${collapsed ? "sc-collapsed" : ""} ${menu ? "sc-menu-open" : ""}`}>
+    <CursorBackground />
     <aside className="sc-sidebar">
-      <div className="sc-sidebar-top"><div className="sc-brand"><span>S</span><strong>SentinelOps</strong></div>
+      <div className="sc-sidebar-top"><div className="sc-brand"><span><Activity size={18} aria-hidden="true" /></span><strong>SentinelOps</strong></div>
         <p>Analyst workspace</p>{nav()}</div>
       <div className="sc-sidebar-bottom"><div className="sc-profile"><span>SOC</span><div>Analyst workspace<small>Local session</small></div></div>
-        <Action icon={collapsed ? ChevronRight : ChevronLeft} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!collapsed} onClick={() => { setCollapseOverride(!collapsed); setMenu(false); }}><span>{collapsed ? "Expand" : "Collapse"}</span></Action>
+        <Action icon={collapsed ? ChevronRight : ChevronLeft} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"} aria-expanded={!collapsed} className="sc-squash" onClick={() => { setCollapseOverride(!collapsed); setMenu(false); }}><span>{collapsed ? "Expand" : "Collapse"}</span></Action>
       </div>
     </aside>
     {menu && <button type="button" className="sc-menu-backdrop" aria-label="Close navigation" onClick={() => setMenu(false)} />}
     <header className="sc-mobile-header"><div><Action icon={Menu} aria-label="Toggle navigation" aria-expanded={menu} onClick={() => setMenu(!menu)} /><strong>SentinelOps</strong></div><FeedStatus status={replay.status} /></header>
     <main className="sc-main">
       {(overview || workbench) ? <>
-        <header className="sc-page-header"><div><p className="sc-eyebrow">Monitoring / {overview ? "Overview" : "Incidents"}</p>
+        <header className="sc-page-header sc-command-header"><div><p className="sc-eyebrow">Monitoring / {overview ? "Overview" : "Incidents"}</p>
           <h1>{overview ? "Security overview" : "Investigation workbench"}</h1>
-          <p>{overview ? "Network detections, incident triage, and model performance." : "Prioritize incoming alerts and inspect the evidence."}</p></div>
-          <div className="sc-controls"><FeedStatus status={replay.status} /><div className="sc-range" ref={rangeRef}><Action icon={ChevronDown} aria-expanded={popup === "range"} onClick={() => setPopup(popup === "range" ? null : "range")}>{ranges[seconds]}</Action>
+          <p>{overview ? "Track detections, investigate incidents, and inspect model performance." : "Prioritize incoming alerts and inspect the evidence."}</p></div>
+          <div className="sc-controls"><FeedStatus status={replay.status} /><div className="sc-range" ref={rangeRef}><Action icon={ChevronDown} aria-expanded={popup === "range"} onClick={(event) => {
+            const trigger = event.currentTarget;
+            const width = trigger.getBoundingClientRect().width;
+            trigger.parentElement.style.setProperty("--menu-anchor", width / 2 + "px");
+            setPopup(popup === "range" ? null : "range");
+          }}>{ranges[seconds]}</Action>
             {popup === "range" && <div className="sc-range-menu">{Object.entries(ranges).map(([value, label]) => <button key={value} type="button" aria-pressed={seconds === Number(value)} onClick={() => { setSeconds(Number(value)); setPopup(null); }}>{label}</button>)}</div>}</div>
-          {overview && filterAction}</div>
+          {overview && <>{filterAction}<Action className="sc-primary" icon={FlaskConical} magnetic onClick={() => go("simulation")}>Simulator</Action></>}</div>
         </header>
         {replay.status === "error" && <div className="sc-feed-error" role="alert"><span>{replay.detail}</span><Action onClick={retry}>Retry feed</Action></div>}
         {overview ? <>{metricsStrip}<div className="sc-monitor-grid">{traffic}{timeline}{queue}</div><div className="sc-mobile-ops">{ops}</div></> :

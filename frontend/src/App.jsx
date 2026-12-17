@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import SecurityConsole from "./components/SecurityConsole";
 import SocDashboard from "./components/SocDashboard";
 import LiveFeed from "./components/LiveFeed";
+import SimulationLab from "./components/SimulationLab";
 import MlopsPanel from "./components/MlopsPanel";
 import { fetchHealth, fetchModelInfo } from "./api";
 
@@ -47,6 +48,7 @@ export default function App() {
       )}
       {activeTab === "live" && <LiveFeed />}
       {activeTab === "detect" && <SocDashboard />}
+      {activeTab === "simulation" && <SimulationLab />}
       {activeTab === "mlops" && <MlopsPanel modelInfo={modelInfo} />}
     </SecurityConsole>
   );
